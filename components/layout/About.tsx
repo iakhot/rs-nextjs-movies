@@ -10,13 +10,18 @@ export function About() {
         <Link
           href="https://rs.school/courses/reactjs"
           rel="noopener noreferrer"
+          target="_blank"
         >
           {t("RSSLink")}.
         </Link>
       </h2>
       <p>
         {t("by")}{" "}
-        <Link href="https://github.com/iakhot" rel="noopener noreferrer">
+        <Link
+          href="https://github.com/iakhot"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
           iakhot
         </Link>
       </p>

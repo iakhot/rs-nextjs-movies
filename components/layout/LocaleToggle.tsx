@@ -7,23 +7,15 @@ import { useTranslations } from "next-intl";
 export function LocaleToggle() {
   const t = useTranslations("LocaleToggle");
   return (
-    <details data-testid="locale-toggle" className="dropdown font-semibold">
+    <details data-testid="locale-toggle" className="font-semibold">
       <summary>{t("changeLang")}</summary>
 
-      <Link
-        href="/"
-        locale="en"
-        className="flex-child-container center flex-row"
-      >
+      <Link href="/" locale="en" className="flex center flex-row">
         <Image alt={t("enImgAlt")} src={enIcon} width="32" />
         EN
       </Link>
 
-      <Link
-        href="/"
-        locale="es"
-        className="flex-child-container center flex-row"
-      >
+      <Link href="/" locale="es" className="flex center flex-row">
         <Image alt={t("esImgAlt")} src={esIcon} width="32" />
         ES
       </Link>

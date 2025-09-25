@@ -17,6 +17,10 @@
     "unselect": "Deseleccionar Todo",
     "download": "Descargar"
   },
+  "GlobalError": {
+    "title": "Algo salió mal",
+    "retry": "Rever"
+  },
   "LocaleToggle": {
     "changeLang": "Cambiar lenguaje",
     "esImgAlt": "ES sitio",

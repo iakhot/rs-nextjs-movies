@@ -17,6 +17,10 @@
     "unselect": "Unselect All",
     "download": "Download"
   },
+  "GlobalError": {
+    "title": "Something went wrong",
+    "retry": "Try again"
+  },
   "LocaleToggle": {
     "changeLang": "Change language",
     "esImgAlt": "ES Locale",
