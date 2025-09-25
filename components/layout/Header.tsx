@@ -1,20 +1,21 @@
-"use client";
-import React from "react";
-import ThemeContextProvider from "@/context/ThemeContext";
-import ThemeToggle from "@/components/layout/ThemeToggle";
-import { LocaleToggle } from "@/components/layout/LocaleToggle";
-import { Link, usePathname } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+'use client';
 
-export function Header() {
+import React from 'react';
+import { LocaleToggle } from '@/components/layout/LocaleToggle';
+import ThemeToggle from '@/components/layout/ThemeToggle';
+import ThemeContextProvider from '@/context/ThemeContext';
+import { Link, usePathname } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
+
+function Header() {
   const pathname = usePathname();
-  const t = useTranslations("RootLayout");
+  const t = useTranslations('RootLayout');
 
   const navLink =
-    pathname === "/about" ? (
-      <Link href="/">{t("homeLink")}</Link>
+    pathname === '/about' ? (
+      <Link href="/">{t('homeLink')}</Link>
     ) : (
-      <Link href="/about">{t("aboutLink")}</Link>
+      <Link href="/about">{t('aboutLink')}</Link>
     );
   return (
     <>
@@ -30,3 +31,5 @@ export function Header() {
     </>
   );
 }
+
+export default Header;

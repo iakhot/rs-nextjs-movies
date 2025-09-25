@@ -1,4 +1,4 @@
 export const LS_KEYS = {
-    term: 'searchTerm',
-    theme: 'theme',
+  term: 'searchTerm',
+  theme: 'theme',
 };

@@ -1,22 +1,22 @@
-import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
 
-export function About() {
-  const t = useTranslations("About");
+function About() {
+  const t = useTranslations('About');
   return (
     <div className="flex flex-col w-full p-2 items-center">
       <h2>
-        {t("welcome")} {""}
+        {t('welcome')} {''}
         <Link
           href="https://rs.school/courses/reactjs"
           rel="noopener noreferrer"
           target="_blank"
         >
-          {t("RSSLink")}.
+          {t('RSSLink')}.
         </Link>
       </h2>
       <p>
-        {t("by")}{" "}
+        {t('by')}{' '}
         <Link
           href="https://github.com/iakhot"
           rel="noopener noreferrer"
@@ -28,3 +28,5 @@ export function About() {
     </div>
   );
 }
+
+export default About;
