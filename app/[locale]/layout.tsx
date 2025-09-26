@@ -1,5 +1,7 @@
+import ReduxProvider from '@/components/common/ReduxProvider';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
+import SearchBar from '@/components/search/SearchBar';
 import { routing } from '@/i18n/routing';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
@@ -39,10 +41,15 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <div className="font-sans grid grid-rows-[20px_1fr_20px] justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
+        <div className="font-sans grid grid-rows-[40px_1fr_40px] justify-items-center min-h-screen p-8 pb-20 gap-10 sm:p-20">
           <NextIntlClientProvider>
             <Header />
-            {children}
+            <div>
+              <ReduxProvider>
+                <SearchBar />
+                {children}
+              </ReduxProvider>
+            </div>
             <Footer />
           </NextIntlClientProvider>
         </div>

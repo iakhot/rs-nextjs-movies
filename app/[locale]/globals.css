@@ -5,6 +5,9 @@
   font-weight: 400;
   --background: #f5f5f5;
   --foreground: #242424;
+  --input-bg: #3b3b3b;
+  --btn-bg: #1a1a1a;
+  --checkbox-bg: #3b3b3b;
 }
 
 @theme inline {
@@ -29,6 +32,9 @@ body {
 body.light-theme {
   --background: #f5f5f5;
   --foreground: #242424;
+  --input-bg: #fff;
+  --btn-bg: #ccc;
+  --checkbox-bg: #ccc;
 }
 
 a {
@@ -51,9 +57,10 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: var(--btn-bg);
   cursor: pointer;
   transition: border-color 0.25s;
+  color: var(--foreground);
 }
 button:hover {
   border-color: #646cff;
@@ -66,6 +73,23 @@ button.light {
   background-color: #ccc;
   color: #242424;
   border: 2px solid #ccc;
+}
+.card {
+  padding: 2em;
+  justify-content: center;
+}
+
+.center {
+  align-items: anchor-center;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-height: 70vh;
+  min-width: 50vw;
+  display: flex;
+  justify-content: center;
 }
 
 .link-button {

@@ -3,8 +3,8 @@
 import React from 'react';
 import { LocaleToggle } from '@/components/layout/LocaleToggle';
 import ThemeToggle from '@/components/layout/ThemeToggle';
-import ThemeContextProvider from '@/context/ThemeContext';
 import { Link, usePathname } from '@/i18n/navigation';
+import ThemeContextProvider from '@/providers/ThemeContextProvider';
 import { useTranslations } from 'next-intl';
 
 function Header() {

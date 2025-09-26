@@ -1,13 +1,36 @@
-export default function Home() {
+//import type { ApiMovieDetails } from '@/common/types';
+//import MovieDetails from '@/components/Details';
+import SearchResult from '@/components/search/SearchResult';
+
+//import { ApiMovieDetails } from '@/types/movieTypes';
+
+//import { fetchDetails } from './action';
+
+export interface SearchParamsType {
+  details?: number;
+  page?: number;
+  query?: string;
+}
+
+export default async function SearchPage({
+  searchParams,
+}: {
+  searchParams: URLSearchParams;
+}) {
+  const params = await searchParams;
+  const movieId = (params as SearchParamsType).details;
+  //let movie = {};
+  if (movieId) {
+    //movie = await fetchDetails(+movieId);
+  }
+
   return (
-    <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-      <p>
-        Get started by editing{' '}
-        <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-          app/page.tsx
-        </code>
-        .
-      </p>
-    </main>
+    <>
+      <SearchResult>
+        {/* {movie ? (
+          <MovieDetails details={movie as ApiMovieDetails} params={params} />
+        ) : null} */}
+      </SearchResult>
+    </>
   );
 }

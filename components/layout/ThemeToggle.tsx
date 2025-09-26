@@ -4,17 +4,17 @@ import { useContext } from 'react';
 import { ThemeContext } from '@/context/ThemeContext';
 import cn from 'classnames';
 import { useTranslations } from 'next-intl';
-import styles from './layout.module.css';
+import s from './layout.module.css';
 
 function ThemeToggle() {
   const { currentTheme, handleThemeSwitch } = useContext(ThemeContext);
   const t = useTranslations('ThemeToggle');
-  const labelStyle = cn(styles.switchLabel, 'font-semibold');
-  const sliderStyle = cn(styles.slider, styles.round);
+  const labelStyle = cn(s['switch-label'], 'font-semibold');
+  const sliderStyle = cn(s.slider, s.round);
   return (
     <div className="flex gap-[3px]">
       <p className={labelStyle}>{t('light')}</p>
-      <label className={styles.switch}>
+      <label className={s.switch}>
         <input
           type="checkbox"
           checked={currentTheme === 'dark'}

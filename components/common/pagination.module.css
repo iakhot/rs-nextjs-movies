@@ -1,0 +1,27 @@
+.paging {
+  display: inline-block;
+  list-style-type: none;
+  align-items: center;
+  overflow: hidden;
+  button {
+    background-color: transparent;
+    width: 2rem;
+    height: 2rem;
+    padding: 0 3px;
+    margin: 0 3px;
+    border: 0;
+  }
+  .selected {
+    background-color: #747bff;
+  }
+
+  a,
+  a:hover,
+  a:visited {
+    color: var(--text-color);
+  }
+
+  a:active {
+    color: #ffffff;
+  }
+}
