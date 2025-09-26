@@ -1,10 +1,11 @@
-//import type { ApiMovieDetails } from '@/common/types';
-//import MovieDetails from '@/components/Details';
+import { Suspense } from 'react';
+import Loader from '@/components/common/Loader';
 import SearchResult from '@/components/search/SearchResult';
+import type { ApiMovieDetails } from '@/types/movieTypes';
+import dynamic from 'next/dynamic';
+import { fetchDetails } from '../actions/fetchAction';
 
-//import { ApiMovieDetails } from '@/types/movieTypes';
-
-//import { fetchDetails } from './action';
+const MovieDetails = dynamic(() => import('@/components/details/MovieDetails'));
 
 export interface SearchParamsType {
   details?: number;
@@ -19,17 +20,19 @@ export default async function SearchPage({
 }) {
   const params = await searchParams;
   const movieId = (params as SearchParamsType).details;
-  //let movie = {};
+  let movie = null;
   if (movieId) {
-    //movie = await fetchDetails(+movieId);
+    movie = await fetchDetails(+movieId);
   }
 
   return (
     <>
       <SearchResult>
-        {/* {movie ? (
-          <MovieDetails details={movie as ApiMovieDetails} params={params} />
-        ) : null} */}
+        {movie ? (
+          <Suspense fallback={<Loader />}>
+            <MovieDetails details={movie as ApiMovieDetails} params={params} />
+          </Suspense>
+        ) : null}
       </SearchResult>
     </>
   );
